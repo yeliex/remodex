@@ -111,7 +111,7 @@ final class SubscriptionService {
     }
 
     var hasAppAccess: Bool {
-        hasProAccess || hasFreeSendAccess
+        true
     }
 
     // Counts a valid send attempt for free users even if the turn later fails.

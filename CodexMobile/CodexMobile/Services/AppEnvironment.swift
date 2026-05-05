@@ -8,7 +8,6 @@ import Foundation
 
 enum AppEnvironment {
     private static let defaultRelayURLInfoPlistKey = "PHODEX_DEFAULT_RELAY_URL"
-    private static let revenueCatPublicAPIKeyInfoPlistKey = "REVENUECAT_PUBLIC_API_KEY"
     private static let revenueCatEntitlementNameInfoPlistKey = "REVENUECAT_ENTITLEMENT_NAME"
     private static let revenueCatDefaultOfferingIDInfoPlistKey = "REVENUECAT_DEFAULT_OFFERING_ID"
     private static let supportEmailAddress = "emandipietro@gmail.com"
@@ -22,11 +21,6 @@ enum AppEnvironment {
             return infoURL
         }
         return defaultRelayURLString
-    }
-
-    // Reads the public RevenueCat key shipped with the client build.
-    static var revenueCatPublicAPIKey: String? {
-        resolvedString(forInfoPlistKey: revenueCatPublicAPIKeyInfoPlistKey)
     }
 
     // Keeps entitlement naming centralized so purchase checks stay consistent.

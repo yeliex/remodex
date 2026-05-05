@@ -3,7 +3,6 @@
 // Layer: App
 // Exports: CodexMobileApp
 
-import RevenueCat
 import SwiftUI
 
 @MainActor
@@ -17,7 +16,6 @@ struct CodexMobileApp: App {
     @State private var subscriptionService: SubscriptionService
 
     init() {
-        Self.configureRevenueCatIfAvailable()
         let service = CodexService()
         service.configureNotifications()
         _codexService = State(initialValue: service)
@@ -58,17 +56,4 @@ struct CodexMobileApp: App {
         }
     }
 
-    // Configures RevenueCat once at launch using the client-safe public SDK key.
-    private static func configureRevenueCatIfAvailable() {
-        guard let apiKey = AppEnvironment.revenueCatPublicAPIKey else {
-            assertionFailure("Missing RevenueCat public API key in Info.plist")
-            return
-        }
-
-        #if DEBUG
-        Purchases.logLevel = .debug
-        #endif
-
-        Purchases.configure(withAPIKey: apiKey)
-    }
 }
